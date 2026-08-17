@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Dev Core Tasks</title>
+    <!-- Tailwind CSS Script Block CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-800 rounded-xl shadow-2xl border border-slate-700 p-6 space-y-6">
+        <!-- Header Profile Block -->
+        <div>
+            <h1
+                class="text-2xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                Task Workspace
+            </h1>
+            <p class="text-xs text-slate-400 mt-1">Flask context parsing sandbox environment</p>
+        </div>
+
+        <!-- Task Injection Form -->
+        <form action="/add" method="POST" class="flex gap-2">
+            <input type="text" name="task_title" placeholder="Enter a new task run..." required
+                class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 placeholder-slate-500 text-slate-100">
+            <button type="submit"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm px-4 py-2 rounded-lg transition-colors cursor-pointer shrink-0">
+                Add
+            </button>
+        </form>
+
+        <!-- Todo Dynamic Loop List -->
+        <ul class="space-y-2">
+            {% for todo in todos %}
+            <li
+                class="flex items-center justify-between gap-4 p-3 bg-slate-900/50 border border-slate-700/50 rounded-lg group min-w-0">
+                {% if todo.id == edit_id %}
+                <!-- 🛠️ INTERACTIVE INLINE UPDATE VIEW -->
+                <form action="/update/{{ todo.id }}" method="POST" class="flex items-center gap-2 flex-1 min-w-0">
+                    <input type="text" name="updated_task" value="{{ todo.task }}" required
+                        class="flex-1 bg-slate-800 border border-slate-600 rounded-md px-2 py-1 text-sm focus:outline-none focus:border-cyan-500 text-slate-100 min-w-0">
+                    <button type="submit"
+                        class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium px-2.5 py-1.5 rounded transition-colors cursor-pointer shrink-0">
+                        Save
+                    </button>
+                    <a href="/"
+                        class="text-xs text-slate-400 hover:text-slate-300 border border-slate-700 px-2.5 py-1.5 rounded transition-colors shrink-0">
+                        Cancel
+                    </a>
+                </form>
+                {% else %}
+                <!-- 👁️ REGULAR RENDERING VIEW -->
+                <!-- Toggle Form Action Component -->
+                <form action="/toggle/{{ todo.id }}" method="POST"
+                    class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                    <button type="submit" class="flex items-center gap-3 w-full text-left cursor-pointer min-w-0">
+                        {% if todo.completed %}
+                        <div
+                            class="w-5 h-5 rounded-md bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400 text-xs font-bold shrink-0">
+                            ✓</div>
+                        <span class="text-sm text-slate-500 line-through decoration-slate-600 truncate">{{ todo.task
+                            }}</span>
+                        {% else %}
+                        <div
+                            class="w-5 h-5 rounded-md border border-slate-600 group-hover:border-emerald-500 transition-colors shrink-0">
+                        </div>
+                        <span class="text-sm text-slate-200 truncate">{{ todo.task }}</span>
+                        {% endif %}
+                    </button>
+                </form>
+                <!-- Action Triggers: Edit or Delete -->
+                <div class="flex items-center gap-2 shrink-0">
+                    {% if todo.completed %}
+                    <!-- Delete Action Component for Completed Tasks -->
+                    <form action="/delete/{{ todo.id }}" method="POST">
+                        <button type="submit"
+                            class="text-xs text-slate-400 hover:text-rose-400 bg-slate-800/80 border border-slate-700 px-2 py-1 rounded transition-colors cursor-pointer md:opacity-0 md:group-hover:opacity-100 focus:opacity-100">
+                            Delete
+                        </button>
+                    </form>
+                    {% else %}
+                    <!-- Edit Action Component for Incomplete Tasks -->
+                    <a href="/?edit={{ todo.id }}"
+                        class="text-xs text-slate-400 hover:text-cyan-400 bg-slate-800/80 border border-slate-700 px-2 py-1 rounded transition-colors md:opacity-0 md:group-hover:opacity-100 focus:opacity-100">
+                        Edit
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </li>
+            {% else %}
+            <!-- Fallback Empty State Context Block -->
+            <li class="text-center py-6 text-sm text-slate-500 border border-dashed border-slate-700 rounded-lg">
+                No active tasks found in memory stack.
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+
+</html>

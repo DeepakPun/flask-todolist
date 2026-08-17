@@ -1,0 +1,20 @@
+# --- Virtual Environments ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- Python Caching ---
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Database Storage ---
+# We ignore the local SQLite database file to ensure fresh installs don't get broken states
+*.db
+*.sqlite3
+
+# --- OS Environment files ---
+.DS_Store
+Thumbs.db
+.env
